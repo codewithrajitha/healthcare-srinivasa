@@ -1,0 +1,462 @@
+{#{% extends 'Admin/Adminhome.html' %}#}
+{#{% block body %}#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Doctor Registration Form</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#<br><br><br><br>#}
+{#{% for i in messages %}#}
+{#    <script>alert('{{ i }}')</script>#}
+{#{% endfor %}#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Edit doctor details</h2>#}
+{#    <form method="post" action="/myapp/edit_doctor_post/{{ data.id }}" enctype="multipart/form-data">#}
+{##}
+{# <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Firstname</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.Firstname }}" name="fname" id="name" required>#}
+{#        </div>#}
+{#      </div>#}
+{#        <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">LastName</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.Lastname }}" name="Lname" id="name" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label class="col-sm-4 ">Gender</label>#}
+{#        <div class="col-sm-8">#}
+{#          <div class="form-check form-check-inline">#}
+{#            <input class="form-check-input" type="radio" value="Male" name="gender" id="male" required>#}
+{#            <label class="form-check-label" for="male">Male</label>#}
+{#          </div>#}
+{#          <div class="form-check form-check-inline">#}
+{#            <input class="form-check-input" type="radio" value="Female" name="gender" id="female" required>#}
+{#            <label class="form-check-label" for="female">Female</label>#}
+{#          </div>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="dob" class="col-sm-4 ">Date of Birth</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="date" class="form-control" value="{{ data.Dob }}" name="dob" id="dob" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">Email address</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="email" class="form-control" value="{{ data.Email}}" name="email" id="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="phone" class="col-sm-4 ">Phone Number</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="tel" pattern="[0-9]{10}" class="form-control" value="{{ data.Phoneno }}" name="phono" id="phone" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="place" class="col-sm-4 ">Place</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.place }}" name="place" id="place" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="city" class="col-sm-4 ">Department</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.Department }}" name="department" id="city" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="state" class="col-sm-4 ">qualification</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text" class="form-control" value="{{ data.Qualification }}" name="qualification" id="state" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="pincode" class="col-sm-4 ">Experiance</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="text"  class="form-control" value="{{ data.Exprience }}" name="experiance" id="pincode" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">Register</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+{% extends 'Admin/Adminhome.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Doctor Details</title>
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+  <style>
+    .error-message {
+      color: red;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+    .is-invalid {
+      border-color: red;
+    }
+  </style>
+</head>
+<body>
+<br><br><br><br>
+{% for i in messages %}
+    <script>alert('{{ i }}')</script>
+{% endfor %}
+  <div class="container">
+    <h2 class="mb-4">Edit Doctor Details</h2>
+    <form method="post" action="/myapp/edit_doctor_post/{{ data.id }}" enctype="multipart/form-data" onsubmit="return validateForm()">
+      {% csrf_token %}
+      <div class="row mb-3">
+        <label for="fname" class="col-sm-4">Firstname</label>
+        <div class="col-sm-8">
+          <input type="text" class="form-control" value="{{ data.Firstname }}" name="fname" id="fname" required pattern="[A-Za-z\s]+" title="Only alphabets and spaces are allowed" onkeypress="return onlyAlphabets(event)">
+          <div id="fname-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="lname" class="col-sm-4">LastName</label>
+        <div class="col-sm-8">
+          <input type="text" class="form-control" value="{{ data.Lastname }}" name="Lname" id="lname" required pattern="[A-Za-z\s]+" title="Only alphabets and spaces are allowed" onkeypress="return onlyAlphabets(event)">
+          <div id="lname-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-4">Gender</label>
+        <div class="col-sm-8">
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" value="Male" name="gender" id="male" {% if data.Gender == 'Male' %}checked{% endif %} required>
+            <label class="form-check-label" for="male">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" value="Female" name="gender" id="female" {% if data.Gender == 'Female' %}checked{% endif %} required>
+            <label class="form-check-label" for="female">Female</label>
+          </div>
+          <div id="gender-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="dob" class="col-sm-4">Date of Birth</label>
+        <div class="col-sm-8">
+          <input type="date" class="form-control" value="{{ data.Dob|date:'Y-m-d' }}" name="dob" id="dob" required onchange="validateDOB()">
+          <div id="dob-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="email" class="col-sm-4">Email address</label>
+        <div class="col-sm-8">
+          <input type="email" class="form-control" value="{{ data.Email }}" name="email" id="email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Please enter a valid email address">
+          <div id="email-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="phone" class="col-sm-4">Phone Number</label>
+        <div class="col-sm-8">
+          <input type="tel" class="form-control" value="{{ data.Phoneno }}" name="phono" id="phone" required maxlength="10" onkeypress="return onlyNumbers(event)" onkeyup="validatePhone()">
+          <div id="phone-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="place" class="col-sm-4">Place</label>
+        <div class="col-sm-8">
+          <input type="text" class="form-control" value="{{ data.place }}" name="place" id="place" required pattern="[A-Za-z\s]+" title="Only alphabets and spaces are allowed" onkeypress="return onlyAlphabets(event)">
+          <div id="place-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="department" class="col-sm-4">Department</label>
+        <div class="col-sm-8">
+          <input type="text" class="form-control" value="{{ data.Department }}" name="department" id="department" required pattern="[A-Za-z\s]+" title="Only alphabets and spaces are allowed" onkeypress="return onlyAlphabets(event)">
+          <div id="department-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="qualification" class="col-sm-4">Qualification</label>
+        <div class="col-sm-8">
+          <input type="text" class="form-control" value="{{ data.Qualification }}" name="qualification" id="qualification" required pattern="[A-Za-z0-9\s\.]+" title="Only alphabets, numbers, dots and spaces are allowed">
+          <div id="qualification-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="experience" class="col-sm-4">Experience (in years)</label>
+        <div class="col-sm-8">
+          <input type="text" class="form-control" value="{{ data.Exprience }}" name="experiance" id="experience" required pattern="^(0*[1-9][0-9]*(\.[0-9]+)?|0+\.[0-9]*[1-9][0-9]*)$" title="Please enter a valid positive number" onkeypress="return onlyNumbersWithDecimal(event)" onkeyup="validateExperience()">
+          <div id="experience-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="offset-sm-4 col-sm-8">
+          <button type="submit" class="btn btn-primary">Update</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Allow only alphabets in text fields
+    function onlyAlphabets(e) {
+      var charCode = e.which ? e.which : e.keyCode;
+      if ((charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122) || charCode == 32) {
+        return true;
+      }
+      e.preventDefault();
+      return false;
+    }
+
+    // Allow only numbers
+    function onlyNumbers(e) {
+      var charCode = e.which ? e.which : e.keyCode;
+      if (charCode >= 48 && charCode <= 57) {
+        return true;
+      }
+      e.preventDefault();
+      return false;
+    }
+
+    // Allow numbers with decimal point for experience
+    function onlyNumbersWithDecimal(e) {
+      var charCode = e.which ? e.which : e.keyCode;
+      var input = document.getElementById('experience');
+      var value = input.value;
+
+      // Allow numbers (0-9)
+      if (charCode >= 48 && charCode <= 57) {
+        return true;
+      }
+
+      // Allow decimal point only if not already present and not at start
+      if (charCode == 46 && value.indexOf('.') === -1 && value.length > 0) {
+        return true;
+      }
+
+      e.preventDefault();
+      return false;
+    }
+
+    // Validate Date of Birth (not future date and age between 25-70)
+    function validateDOB() {
+      var dobInput = document.getElementById('dob');
+      var dobError = document.getElementById('dob-error');
+      var selectedDate = new Date(dobInput.value);
+      var today = new Date();
+
+      today.setHours(0, 0, 0, 0);
+
+      if (selectedDate > today) {
+        dobError.innerHTML = 'Date of birth cannot be in the future';
+        dobInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Calculate age
+      var age = today.getFullYear() - selectedDate.getFullYear();
+      var monthDiff = today.getMonth() - selectedDate.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < selectedDate.getDate())) {
+        age--;
+      }
+
+      if (age < 25) {
+        dobError.innerHTML = 'Doctor must be at least 25 years old';
+        dobInput.classList.add('is-invalid');
+        return false;
+      }
+
+      if (age > 70) {
+        dobError.innerHTML = 'Age cannot exceed 70 years';
+        dobInput.classList.add('is-invalid');
+        return false;
+      }
+
+      dobError.innerHTML = '';
+      dobInput.classList.remove('is-invalid');
+      return true;
+    }
+
+    // Validate phone number
+    function validatePhone() {
+      var phoneInput = document.getElementById('phone');
+      var phoneError = document.getElementById('phone-error');
+      var phone = phoneInput.value;
+
+      if (phone.length === 10) {
+        var firstDigit = phone.charAt(0);
+        if (firstDigit === '6' || firstDigit === '7' || firstDigit === '8' || firstDigit === '9') {
+          phoneError.innerHTML = '';
+          phoneInput.classList.remove('is-invalid');
+          return true;
+        } else {
+          phoneError.innerHTML = 'Phone number must start with 6, 7, 8, or 9';
+          phoneInput.classList.add('is-invalid');
+          return false;
+        }
+      } else if (phone.length > 0) {
+        phoneError.innerHTML = 'Phone number must be exactly 10 digits';
+        phoneInput.classList.add('is-invalid');
+        return false;
+      }
+      return false;
+    }
+
+    // Validate experience
+    function validateExperience() {
+      var expInput = document.getElementById('experience');
+      var expError = document.getElementById('experience-error');
+      var experience = expInput.value;
+
+      if (experience === '') {
+        expError.innerHTML = 'Experience is required';
+        expInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Check if it's a valid positive number
+      var expValue = parseFloat(experience);
+      if (isNaN(expValue) || expValue < 0) {
+        expError.innerHTML = 'Please enter a valid positive number';
+        expInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Check for decimal places (max 1 decimal place)
+      if (experience.includes('.')) {
+        var decimalPlaces = experience.split('.')[1].length;
+        if (decimalPlaces > 1) {
+          expError.innerHTML = 'Experience can have at most 1 decimal place';
+          expInput.classList.add('is-invalid');
+          return false;
+        }
+      }
+
+      // Check maximum experience (reasonable limit)
+      if (expValue > 50) {
+        expError.innerHTML = 'Experience cannot exceed 50 years';
+        expInput.classList.add('is-invalid');
+        return false;
+      }
+
+      expError.innerHTML = '';
+      expInput.classList.remove('is-invalid');
+      return true;
+    }
+
+    // Main form validation
+    function validateForm() {
+      var isValid = true;
+
+      // Validate all fields
+      if (!validateDOB()) isValid = false;
+      if (!validatePhone()) isValid = false;
+      if (!validateExperience()) isValid = false;
+
+      // Validate text fields are not empty
+      var textFields = ['fname', 'lname', 'place', 'department', 'qualification'];
+      textFields.forEach(function(fieldId) {
+        var field = document.getElementById(fieldId);
+        if (field && !field.value.trim()) {
+          document.getElementById(fieldId + '-error').innerHTML = 'This field is required';
+          field.classList.add('is-invalid');
+          isValid = false;
+        } else if (field) {
+          // Check if field contains only valid characters
+          if (fieldId === 'fname' || fieldId === 'lname' || fieldId === 'place' || fieldId === 'department') {
+            var pattern = /^[A-Za-z\s]+$/;
+            if (!pattern.test(field.value)) {
+              document.getElementById(fieldId + '-error').innerHTML = 'Only alphabets and spaces are allowed';
+              field.classList.add('is-invalid');
+              isValid = false;
+            }
+          }
+        }
+      });
+
+      // Validate email
+      var email = document.getElementById('email');
+      var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailPattern.test(email.value)) {
+        document.getElementById('email-error').innerHTML = 'Please enter a valid email address';
+        email.classList.add('is-invalid');
+        isValid = false;
+      }
+
+      // Validate gender is selected
+      var genderSelected = document.querySelector('input[name="gender"]:checked');
+      if (!genderSelected) {
+        document.getElementById('gender-error').innerHTML = 'Please select a gender';
+        isValid = false;
+      }
+
+      if (!isValid) {
+        alert('Please correct all errors before submitting');
+      }
+
+      return isValid;
+    }
+
+    // Run validation on page load for existing values
+    window.onload = function() {
+      validateDOB();
+      validatePhone();
+      validateExperience();
+
+      // Add event listeners for real-time validation
+      document.getElementById('fname').addEventListener('blur', function() {
+        if (!this.value.trim()) {
+          document.getElementById('fname-error').innerHTML = 'This field is required';
+          this.classList.add('is-invalid');
+        }
+      });
+
+      document.getElementById('lname').addEventListener('blur', function() {
+        if (!this.value.trim()) {
+          document.getElementById('lname-error').innerHTML = 'This field is required';
+          this.classList.add('is-invalid');
+        }
+      });
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}

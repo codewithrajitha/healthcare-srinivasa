@@ -1,0 +1,379 @@
+{#{% extends 'Admin/Adminhome.html' %}#}
+{#{% block body %}#}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Add doctor shedule</title>#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{##}
+{#</head>#}
+{#<body>#}
+{#<br><br><br><br>#}
+{#  <div class="container">#}
+{#    <h2 class="mb-4">Add doctor shedule</h2>#}
+{#    <form method="post" action="/myapp/add_shedule_post/{{ id }}" >#}
+{##}
+{##}
+{#        <div class="row mb-3">#}
+{#        <label for="name" class="col-sm-4 ">Date</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="date" class="form-control" name="date"  id="name" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="dob" class="col-sm-4 ">fromtime</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="time" class="form-control" name="fromtime" id="dob" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <label for="email" class="col-sm-4 ">totime</label>#}
+{#        <div class="col-sm-8">#}
+{#          <input type="time" class="form-control" name="totime" id="email" required>#}
+{#        </div>#}
+{#      </div>#}
+{##}
+{#      <div class="row mb-3">#}
+{#        <div class="offset-sm-4 col-sm-8">#}
+{#          <button type="submit" class="btn btn-primary">add</button>#}
+{#        </div>#}
+{#      </div>#}
+{#    </form>#}
+{#  </div>#}
+{#  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+
+
+{% extends 'Admin/Adminhome.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Doctor Schedule</title>
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+  <style>
+    .error-message {
+      color: red;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+    .is-invalid {
+      border-color: red;
+    }
+    .success-message {
+      color: green;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+<br><br><br><br>
+  <div class="container">
+    <h2 class="mb-4">Add Doctor Schedule</h2>
+    <form method="post" action="/myapp/add_shedule_post/{{ id }}" onsubmit="return validateForm()">
+      {% csrf_token %}
+
+      <div class="row mb-3">
+        <label for="date" class="col-sm-4">Date</label>
+        <div class="col-sm-8">
+          <input type="date" class="form-control" name="date" id="date" required onchange="validateDate()">
+          <div id="date-error" class="error-message"></div>
+          <div id="date-success" class="success-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="fromtime" class="col-sm-4">From Time</label>
+        <div class="col-sm-8">
+          <input type="time" class="form-control" name="fromtime" id="fromtime" required onchange="validateTime()">
+          <div id="fromtime-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label for="totime" class="col-sm-4">To Time</label>
+        <div class="col-sm-8">
+          <input type="time" class="form-control" name="totime" id="totime" required onchange="validateTime()">
+          <div id="totime-error" class="error-message"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <label class="col-sm-4">Schedule Duration</label>
+        <div class="col-sm-8">
+          <div id="duration-display" class="form-control-plaintext"></div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="offset-sm-4 col-sm-8">
+          <button type="submit" class="btn btn-primary">Add Schedule</button>
+          <button type="reset" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Set minimum date to today
+    function setMinDate() {
+      var today = new Date();
+      var dd = String(today.getDate()).padStart(2, '0');
+      var mm = String(today.getMonth() + 1).padStart(2, '0');
+      var yyyy = today.getFullYear();
+
+      today = yyyy + '-' + mm + '-' + dd;
+      document.getElementById('date').setAttribute('min', today);
+
+      // Set max date to 3 months from now (optional)
+      var maxDate = new Date();
+      maxDate.setMonth(maxDate.getMonth() + 3);
+      var maxDd = String(maxDate.getDate()).padStart(2, '0');
+      var maxMm = String(maxDate.getMonth() + 1).padStart(2, '0');
+      var maxYyyy = maxDate.getFullYear();
+
+      var maxDateStr = maxYyyy + '-' + maxMm + '-' + maxDd;
+      document.getElementById('date').setAttribute('max', maxDateStr);
+    }
+
+    // Validate date
+    function validateDate() {
+      var dateInput = document.getElementById('date');
+      var dateError = document.getElementById('date-error');
+      var dateSuccess = document.getElementById('date-success');
+      var selectedDate = new Date(dateInput.value);
+      var today = new Date();
+
+      // Reset time part for accurate comparison
+      today.setHours(0, 0, 0, 0);
+      selectedDate.setHours(0, 0, 0, 0);
+
+      if (selectedDate < today) {
+        dateError.innerHTML = 'Date cannot be in the past';
+        dateSuccess.innerHTML = '';
+        dateInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Check if date is too far in the future (optional - 3 months limit)
+      var threeMonthsLater = new Date(today);
+      threeMonthsLater.setMonth(threeMonthsLater.getMonth() + 3);
+
+      if (selectedDate > threeMonthsLater) {
+        dateError.innerHTML = 'Schedule cannot be added beyond 3 months';
+        dateSuccess.innerHTML = '';
+        dateInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Check if it's a weekend (optional - if you want to restrict weekends)
+      var day = selectedDate.getDay();
+      if (day === 0) {
+        dateError.innerHTML = 'Sunday is not a working day. Please select another date.';
+        dateSuccess.innerHTML = '';
+        dateInput.classList.add('is-invalid');
+        return false;
+      }
+
+      dateError.innerHTML = '';
+      dateSuccess.innerHTML = 'Valid date selected';
+      dateInput.classList.remove('is-invalid');
+      return true;
+    }
+
+    // Validate time
+    function validateTime() {
+      var fromTimeInput = document.getElementById('fromtime');
+      var toTimeInput = document.getElementById('totime');
+      var fromTimeError = document.getElementById('fromtime-error');
+      var toTimeError = document.getElementById('totime-error');
+
+      var fromTime = fromTimeInput.value;
+      var toTime = toTimeInput.value;
+
+      // Clear previous errors
+      fromTimeError.innerHTML = '';
+      toTimeError.innerHTML = '';
+
+      // Check if both times are selected
+      if (!fromTime || !toTime) {
+        return false;
+      }
+
+      // Convert time strings to comparable format
+      var from = new Date('1970-01-01T' + fromTime + ':00');
+      var to = new Date('1970-01-01T' + toTime + ':00');
+
+      // Check if from time is before to time
+      if (from >= to) {
+        toTimeError.innerHTML = 'To time must be after from time';
+        toTimeInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Check minimum duration (at least 30 minutes)
+      var diffMinutes = (to - from) / (1000 * 60);
+      if (diffMinutes < 30) {
+        toTimeError.innerHTML = 'Schedule duration must be at least 30 minutes';
+        toTimeInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Check maximum duration (optional - max 8 hours)
+      if (diffMinutes > 480) {
+        toTimeError.innerHTML = 'Schedule duration cannot exceed 8 hours';
+        toTimeInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Check if time is within working hours (optional - 9 AM to 9 PM)
+      var workingStart = new Date('1970-01-01T09:00:00');
+      var workingEnd = new Date('1970-01-01T21:00:00');
+
+      if (from < workingStart || to > workingEnd) {
+        toTimeError.innerHTML = 'Schedule must be between 9:00 AM and 9:00 PM';
+        toTimeInput.classList.add('is-invalid');
+        return false;
+      }
+
+      // Calculate and display duration
+      displayDuration(diffMinutes);
+
+      fromTimeInput.classList.remove('is-invalid');
+      toTimeInput.classList.remove('is-invalid');
+      return true;
+    }
+
+    // Display schedule duration
+    function displayDuration(minutes) {
+      var durationDisplay = document.getElementById('duration-display');
+      var hours = Math.floor(minutes / 60);
+      var mins = minutes % 60;
+
+      if (hours > 0 && mins > 0) {
+        durationDisplay.innerHTML = hours + ' hour(s) and ' + mins + ' minute(s)';
+      } else if (hours > 0) {
+        durationDisplay.innerHTML = hours + ' hour(s)';
+      } else {
+        durationDisplay.innerHTML = mins + ' minute(s)';
+      }
+
+      durationDisplay.style.color = '#28a745';
+    }
+
+    // Check for overlapping schedules (this would typically be done server-side)
+    // But we can add a warning here
+    function checkOverlap() {
+      // This would require fetching existing schedules from the server
+      // For now, we'll just add a note
+      var date = document.getElementById('date').value;
+      if (date) {
+        console.log('Checking for overlapping schedules on: ' + date);
+        // You can make an AJAX call here to check for overlaps
+      }
+    }
+
+    // Main form validation
+    function validateForm() {
+      var isValid = true;
+
+      // Validate date
+      if (!validateDate()) {
+        isValid = false;
+      }
+
+      // Validate times
+      if (!validateTime()) {
+        isValid = false;
+      }
+
+      // Check if both times are selected
+      var fromTime = document.getElementById('fromtime').value;
+      var toTime = document.getElementById('totime').value;
+
+      if (!fromTime) {
+        document.getElementById('fromtime-error').innerHTML = 'From time is required';
+        document.getElementById('fromtime').classList.add('is-invalid');
+        isValid = false;
+      }
+
+      if (!toTime) {
+        document.getElementById('totime-error').innerHTML = 'To time is required';
+        document.getElementById('totime').classList.add('is-invalid');
+        isValid = false;
+      }
+
+      if (!isValid) {
+        alert('Please correct all errors before submitting');
+      } else {
+        // Additional confirmation for the user
+        var date = document.getElementById('date').value;
+        var from = document.getElementById('fromtime').value;
+        var to = document.getElementById('totime').value;
+
+        var confirmMsg = 'Confirm schedule:\nDate: ' + date +
+                        '\nFrom: ' + formatTime(from) +
+                        '\nTo: ' + formatTime(to);
+
+        return confirm(confirmMsg);
+      }
+
+      return isValid;
+    }
+
+    // Format time for display
+    function formatTime(time) {
+      var [hours, minutes] = time.split(':');
+      var period = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      return hours + ':' + minutes + ' ' + period;
+    }
+
+    // Reset form
+    function resetForm() {
+      document.getElementById('date').value = '';
+      document.getElementById('fromtime').value = '';
+      document.getElementById('totime').value = '';
+      document.getElementById('duration-display').innerHTML = '';
+
+      // Clear all error messages
+      document.querySelectorAll('.error-message').forEach(function(el) {
+        el.innerHTML = '';
+      });
+
+      document.querySelectorAll('.success-message').forEach(function(el) {
+        el.innerHTML = '';
+      });
+
+      document.querySelectorAll('.is-invalid').forEach(function(el) {
+        el.classList.remove('is-invalid');
+      });
+    }
+
+    // Set min date when page loads
+    window.onload = function() {
+      setMinDate();
+
+      // Add event listeners for real-time validation
+      document.getElementById('date').addEventListener('blur', validateDate);
+      document.getElementById('fromtime').addEventListener('blur', validateTime);
+      document.getElementById('totime').addEventListener('blur', validateTime);
+
+      // Add change event for date to check overlap
+      document.getElementById('date').addEventListener('change', checkOverlap);
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+{% endblock %}
